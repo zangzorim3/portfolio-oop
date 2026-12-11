@@ -52,3 +52,8 @@ return this.#text.includes(query) && (!tag || this.#tags.includes(tag));
 ## 실행 방법
 
 브라우저에서 `index.html`을 열고 **프로젝트** 메뉴로 이동한다. 설치나 빌드 과정은 없다. 검색 규칙 테스트는 저장소 루트에서 `node project-catalog.test.cjs`로 실행할 수 있다. 기존 포트폴리오 HTML을 활용했고, 검색 기능은 외부 라이브러리나 외부 코드·템플릿을 사용하지 않았다. GitHub Pages에서는 같은 HTML과 JavaScript를 브라우저에서 실행한다.
+
+## 참고 자료
+
+- [0110 Studio](https://www.0110studio.ca/) — 기존 포트폴리오 첫 화면의 반복 애니메이션과 전환 문구를 구상할 때 디자인을 참고했다.
+- 이번 과제에서 추가한 프로젝트 검색과 기술 태그 필터는 외부 코드나 템플릿 없이 JavaScript로 구현했다.
