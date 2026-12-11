@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="성재우의 GitHub Pages 개인 포트폴리오">
+  <title>성재우 · 포트폴리오</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #100e17;
+      --surface: #181421;
+      --ink: #f3eefb;
+      --muted: #bcb3cc;
+      --accent: #bc9dff;
+      --line: #3c324e;
+      --mono: "Cascadia Mono", Consolas, monospace;
+      font-family: system-ui, "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; overflow-x: clip; background: var(--background); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+    .wrap { width: min(calc(100% - clamp(2rem, 8vw, 7rem)), 72rem); margin-inline: auto; }
+    .top, nav, footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .top { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .top a { text-decoration: none; }
+    .handle, .eyebrow, .tags, footer { font-family: var(--mono); font-size: .9rem; }
+    .handle, .eyebrow, .tags { color: var(--accent); }
+    nav { gap: .25rem clamp(.65rem, 3vw, 1.6rem); }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; }
+    .hero {
+      min-height: min(43rem, 80svh);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+      padding-block: 4rem;
+    }
+    .eyebrow { letter-spacing: .17em; }
+    h1 { margin: .22em 0; font-size: clamp(2.85rem, 9vw, 7rem); font-weight: 300; line-height: .91; letter-spacing: -.075em; }
+    h1 .hero-name-word { display: block; color: var(--ink); white-space: nowrap; }
+    h1 .hero-name-surname { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 36rem; }
+    .cta { display: inline-block; margin-top: 1.1rem; padding: .58rem 1.1rem; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; }
+    .cta:hover { background: var(--accent); color: var(--background); }
+    .work, .about { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4.75rem); }
+    h2 { margin: 0; font-weight: 450; font-size: clamp(2rem, 5.5vw, 4.25rem); line-height: 1.13; letter-spacing: -.045em; }
+    .tags { margin-top: 1.75rem; }
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 1.5rem; }
+    @media (max-width: 42rem) {
+      .hero { grid-template-columns: 1fr; gap: 2.2rem; padding-block: 3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--line); padding: clamp(1.1rem, 3vw, 2rem); }
+    .project-card:focus-within { border-color: var(--accent); }
+    .project-card p { color: var(--muted); margin: .75rem 0 0; }
+    .project-link { display: inline-block; margin-top: .65rem; color: var(--accent); }
+    .project-card h3 { margin: 0; font-size: clamp(1.2rem, 2.5vw, 1.6rem); overflow-wrap: anywhere; }
+    @media (max-width: 42rem) {
+      .project-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      padding: 0;
+      margin: 1rem 0 .3rem;
+      list-style: none;
+    }
+    .project-tags li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .18rem .64rem;
+      color: var(--accent);
+      font-size: .875rem;
+    }
+    .project-card--with-preview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(1rem, 4vw, 3rem);
+    }
+    .service-preview {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .service-preview:hover, .service-preview:focus-visible { border-color: var(--accent); }
+    .service-preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: var(--background); }
+    .service-preview span { display: block; padding: .65rem .9rem; }
+    button.service-preview { width: 100%; padding: 0; background: var(--surface); font: inherit; cursor: zoom-in; }
+    .screen-dialog { width: min(94vw, 76rem); max-height: 90vh; box-sizing: border-box; padding: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .7rem; }
+    .screen-dialog::backdrop { background: #08060cdb; }
+    .screen-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .85rem; }
+    .screen-dialog h2 { margin: 0; font-size: 1.15rem; }
+    .screen-dialog button { color: var(--ink); background: var(--background); border: 1px solid var(--line); border-radius: .3rem; padding: .35rem .8rem; font: inherit; cursor: pointer; }
+    .screen-dialog img { display: block; margin-inline: auto; max-width: 100%; max-height: 74vh; object-fit: contain; }
+    @media (max-width: 42rem) {
+      .project-card--with-preview { grid-template-columns: minmax(0, 1fr); }
+    }
+    .graphic {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 55% 55%, #3a2460, var(--surface) 58%, var(--background) 75%);
+    }
+    .graphic::before, .graphic::after { content: ""; position: absolute; inset: 0; }
+    .graphic::before {
+      background: radial-gradient(circle, #ba96ff 1.35px, transparent 1.8px) 0 0 / 12px 12px;
+      mask-image: repeating-radial-gradient(ellipse at 48% 52%, transparent 0 9%, #000 13% 16%, transparent 18% 22%);
+      opacity: .78;
+    }
+    .graphic::after {
+      inset: 14%;
+      border: 1px solid #ad88ef65;
+      border-radius: 50%;
+      transform: rotate(-40deg) scaleY(.48);
+      box-shadow: 0 0 1.5rem #8e62fe45;
+    }
+    .site-intro { display: none; }
+    @media (max-width: 42rem) {
+      .graphic { width: min(70%, 19rem); justify-self: end; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .graphic::before { animation: pulse 5s ease-in-out infinite alternate; }
+      @keyframes pulse { from { opacity: .48; } to { opacity: .94; } }
+      .site-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        background: #100e17;
+        overflow: hidden;
+        animation: intro-exit 2.9s ease both;
+      }
+      #intro-particles { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+      .intro-final-title {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        color: #fff;
+        font: 700 var(--intro-font-size, 0px)/1.12 system-ui;
+        text-align: center;
+        opacity: 0;
+      }
+      .intro-final-title span { display: block; white-space: nowrap; }
+      @keyframes intro-exit {
+        0%, 83% { opacity: 1; visibility: visible; }
+        100% { opacity: 0; visibility: hidden; }
+      }
+    }
+    .hero { position: relative; isolation: isolate; }
+    .hero-pointer {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .hero h1 { width: fit-content; transition: text-shadow 220ms ease; }
+      .hero h1:hover { text-shadow: 0 0 .34em #ad87ff91; }
+      .hero .graphic { transition: transform 440ms ease, box-shadow 440ms ease; }
+      .hero .graphic:hover { transform: rotate(-8deg) scale(1.035); box-shadow: 0 0 2.5rem #8e62fe42; }
+      .hero .cta { transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+      .hero .cta:hover { box-shadow: 0 0 1.35rem #8e62fe60; }
+    }
+    .hero-name-word b { display: inline-block; font-weight: inherit; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-name-word b {
+        transform: translate(calc(var(--scatter-x) * var(--scatter, 0)), calc(var(--scatter-y) * var(--scatter, 0))) rotate(calc(var(--scatter-turn) * var(--scatter, 0)));
+        opacity: calc(1 - var(--scatter, 0) * .94);
+      }
+    }
+    .about-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.25rem 3rem; margin-top: 1.5rem; }
+    .about-name { margin: 0; font-size: 1.45rem; font-weight: 650; }
+    .about-school { margin: .3rem 0 0; color: var(--accent); }
+    .about-copy { color: var(--muted); }
+    .about-copy p { margin: 0; }
+    .about-copy p + p { margin-top: 1rem; }
+    @media (max-width: 42rem) { .about-content { grid-template-columns: minmax(0, 1fr); } }
+    .portfolio-purpose { max-width: 48rem; margin-top: 1.5rem; }
+    .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: linear-gradient(transparent, #000 16%, #000 78%, transparent);
+    }
+    .hero-atmosphere span {
+      position: absolute;
+      inset: -16%;
+      background: radial-gradient(circle, var(--dot) 1.25px, transparent 1.8px) 0 0 / var(--grid) var(--grid);
+      mask-image: radial-gradient(ellipse at 72% 36%, #000 0%, transparent 36%),
+                  radial-gradient(ellipse at 30% 76%, #000 0%, transparent 27%);
+      opacity: .28;
+    }
+    .hero-atmosphere span:first-child { --dot: #9b77ff; --grid: 19px; }
+    .hero-atmosphere span:last-child {
+      --dot: #80cfbc;
+      --grid: 29px;
+      mask-image: radial-gradient(ellipse at 79% 69%, #000 0%, transparent 34%),
+                  radial-gradient(ellipse at 17% 25%, #000 0%, transparent 23%);
+      opacity: .19;
+    }
+    .graphic .orbit-light {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 82% 17%, #eadcff 0 2px, #b996ff 3px, #9466ff50 6px, transparent 14px);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-atmosphere span:first-child { animation: atmosphere-drift 12s ease-in-out infinite alternate; }
+      .hero-atmosphere span:last-child { animation: atmosphere-drift 17s ease-in-out -8s infinite alternate-reverse; }
+      .graphic::before { animation: graphic-field 18s linear infinite, pulse 5s ease-in-out infinite alternate; }
+      .graphic::after { animation: orbit-tilt 9s ease-in-out infinite alternate; }
+      .graphic .orbit-light { animation: orbit-light-spin 11s linear infinite; }
+      @keyframes atmosphere-drift {
+        from { transform: translate(-3%, 4%) rotate(-4deg); opacity: .15; }
+        to { transform: translate(4%, -5%) rotate(5deg); opacity: .42; }
+      }
+      @keyframes graphic-field { to { transform: rotate(360deg); } }
+      @keyframes orbit-tilt {
+        from { transform: rotate(-48deg) scaleY(.43); }
+        to { transform: rotate(-24deg) scaleY(.63); }
+      }
+      @keyframes orbit-light-spin { to { transform: rotate(360deg); } }
+    }
+    .hero-focus {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .35rem .75rem;
+      margin: 1.15rem 0;
+      color: var(--muted);
+      font: 600 clamp(.85rem, 1.6vw, 1rem)/1.5 var(--mono);
+    }
+    .hero-focus-label { letter-spacing: .14em; }
+    .hero-focus-values span::before { content: "[ "; color: var(--muted); }
+    .hero-focus-values span::after { content: " ]"; color: var(--muted); }
+    .hero-focus-values { display: inline-grid; color: var(--accent); }
+    .hero-focus-values span { grid-area: 1 / 1; white-space: nowrap; }
+    .hero-focus-values span:not(:first-child) { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-focus-values span {
+        display: block;
+        opacity: 0;
+        animation: focus-word 9s ease-in-out infinite both;
+      }
+      .hero-focus-values span:nth-child(2) { display: block; animation-delay: 3s; }
+      .hero-focus-values span:nth-child(3) { display: block; animation-delay: 6s; }
+      @keyframes focus-word {
+        0% { opacity: 0; transform: translateY(.45em); }
+        5%, 28% { opacity: 1; transform: translateY(0); }
+        33.333%, 100% { opacity: 0; transform: translateY(-.45em); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-focus-values { display: inline-flex; flex-wrap: wrap; gap: .35rem .65rem; }
+      .hero-focus-values span:not(:first-child) { display: inline; }
+
+    }
+    .project-details { margin-top: .9rem; }
+    .project-details summary { width: fit-content; cursor: pointer; color: var(--accent); }
+    .project-details summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .project-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .project-details[open] { padding-bottom: .25rem; }
+    .project-details strong { display: block; color: var(--ink); }
+    .project-card--with-preview:has(.project-details[open]) { align-items: start; }
+    [hidden] { display: none !important; }
+    .project-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin: 1.5rem 0 .75rem; }
+    .project-filters label { display: grid; gap: .35rem; min-width: 0; }
+    .project-filters input, .project-filters select, .project-filters button {
+      max-width: 100%; padding: .55rem .7rem; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--line); border-radius: .35rem; font: inherit;
+    }
+    .project-filter-tag { position: relative; }
+    .project-filter-tag select { appearance: none; height: 2.75rem; padding-inline-end: 2.4rem; }
+    .project-filter-tag::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 1rem;
+      inset-block-end: 1.375rem;
+      width: .48rem;
+      height: .48rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(30%) rotate(45deg);
+      pointer-events: none;
+    }
+    .project-filters button { cursor: pointer; }
+    #project-result { color: var(--muted); }
+    .project-card--with-preview { align-items: start; }
+    .project-card--with-preview > * { min-width: 0; }
+    .project-card, .about, .work { scroll-margin-top: 1rem; }
+    @media (max-width: 42rem) {
+      .top { display: grid; gap: .3rem; }
+      .top nav { justify-content: flex-start; }
+      .hero { min-height: auto; gap: 1.8rem; }
+      .graphic { justify-self: center; }
+      .about-content { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-intro" aria-hidden="true"><canvas id="intro-particles"></canvas><div class="intro-final-title"></div></div>
+  <header class="top wrap">
+    <a class="handle" href="#home">@zangzorim3</a>
+    <nav aria-label="주 메뉴">
+      <a href="#about">자기 소개</a>
+      <a href="#portfolio">페이지 소개</a>
+      <a href="#work">프로젝트</a>
+      <a href="https://github.com/zangzorim3">GitHub</a>
+    </nav>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-atmosphere" aria-hidden="true"><span></span><span></span></div>
+      <canvas class="hero-pointer" aria-hidden="true"></canvas>
+      <div>
+        <p class="eyebrow">PERSONAL PORTFOLIO</p>
+        <h1 id="name" lang="en" aria-label="JAEWOO SUNG"><span class="hero-name-word" aria-hidden="true"><b style="--scatter-x:-116px;--scatter-y:-69px;--scatter-turn:-27deg">J</b><b style="--scatter-x:-62px;--scatter-y:54px;--scatter-turn:23deg">A</b><b style="--scatter-x:-24px;--scatter-y:-44px;--scatter-turn:-17deg">E</b><b style="--scatter-x:24px;--scatter-y:75px;--scatter-turn:22deg">W</b><b style="--scatter-x:65px;--scatter-y:-52px;--scatter-turn:-28deg">O</b><b style="--scatter-x:108px;--scatter-y:41px;--scatter-turn:29deg">O</b></span> <span class="hero-name-word hero-name-surname" aria-hidden="true"><b style="--scatter-x:-62px;--scatter-y:-44px;--scatter-turn:23deg">S</b><b style="--scatter-x:-24px;--scatter-y:75px;--scatter-turn:-17deg">U</b><b style="--scatter-x:24px;--scatter-y:-52px;--scatter-turn:22deg">N</b><b style="--scatter-x:65px;--scatter-y:41px;--scatter-turn:-28deg">G</b></span></h1>
+        <p class="intro">안녕하세요, 성재우입니다. 개인 및 팀 프로젝트를 소개합니다.</p>
+        <p class="hero-focus" aria-label="관심 분야: 프론트엔드 개발, 데이터 시각화, AX">
+          <span class="hero-focus-label" aria-hidden="true">A STUDY FOR</span>
+          <span class="hero-focus-values" aria-hidden="true">
+            <span>FRONTEND</span>
+            <span>DATA VISUALIZATION</span>
+            <span>AX</span>
+          </span>
+        </p>
+        <a class="cta" href="#work">프로젝트 보기</a>
+      </div>
+      <div class="graphic" aria-hidden="true"><span class="orbit-light"></span></div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">자기 소개</h2>
+      <div class="about-content">
+        <div>
+          <p class="about-name">성재우</p>
+          <p class="about-school">한국외국어대학교 컴퓨터공학부 25학번</p>
+        </div>
+        <div class="about-copy">
+          <p>복잡한 정보나 절차를 사용자가 이해하기 쉬운 서비스로 만드는 데 관심이 있습니다. 캠퍼스 정보를 지도에서 찾는 HUFSMAP과 교환학생 지원 조건을 확인하는 HUFSPASS를 만들며, 필요한 정보를 쉽게 찾을 수 있는 화면을 고민해 왔습니다.</p>
+          <p>AI와 데이터를 활용해 반복 업무를 줄이고 필요한 정보를 더 빨리 찾을 수 있게 돕는 AX(AI Transformation) 직무를 희망합니다. 사용자가 실제로 어디에서 시간을 쓰고 무엇에 어려움을 겪는지 살피며, 업무에 도움이 되는 AI 기능을 만들고 싶습니다.</p>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="portfolio" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">페이지 소개</h2>
+      <div class="about-copy portfolio-purpose">
+        <p>프로젝트마다 어떤 불편을 발견했고, 이를 해결하기 위해 어떤 화면과 기능을 만들었는지 한곳에 정리하고 싶었습니다. 프로젝트 카드에는 당시 고민과 사용한 기술을 담았고, 화면 캡처를 통해 그 결과를 직접 볼 수 있게 했습니다.</p>
+        <p>HUFSMAP에서는 흩어진 캠퍼스 정보를 지도에서 찾을 수 있게 했고, HUFSPASS에서는 복잡한 교환학생 지원 조건을 쉽게 확인할 수 있는 화면을 만들었습니다. 두 프로젝트를 통해 기술을 고르기 전에 사용자가 어떤 정보를 찾는지부터 생각하게 됐습니다.</p>
+        <p>AX 직무에서도 이 접근을 이어가고 싶습니다. 사람들이 업무의 어느 단계에서 시간을 쓰고 같은 일을 반복하는지 살핀 뒤, AI와 데이터를 적용해 정보 탐색이나 반복 작업에 드는 시간을 줄이는 것이 목표입니다.</p>
+      </div>
+    </section>
+    <section class="work" id="work" aria-labelledby="project">
+      <h2 id="project">프로젝트</h2>
+      <form class="project-filters" aria-label="프로젝트 검색 및 필터" hidden>
+        <label>프로젝트 검색 <input name="query" type="search" placeholder="예: 캠퍼스"></label>
+        <label class="project-filter-tag">기술 태그 <select name="tag"><option value="">전체 태그</option></select></label>
+        <button type="reset">초기화</button>
+      </form>
+      <p id="project-result" role="status" hidden></p>
+      <div class="project-grid">
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>HUFSMAP</h3>
+          <p>한국외대 캠퍼스 지도. 프론트엔드와 백엔드 연동을 맡았습니다.</p>
+          <ul class="project-tags" aria-label="역할 및 기술 스택">
+            <li>프론트엔드</li>
+            <li>Vite</li>
+            <li>Leaflet</li>
+            <li>Appwrite</li>
+          </ul>
+          <a class="project-link" href="https://github.com/hufs-map-team/HUFS-MAP" aria-label="HUFSMAP GitHub 저장소">GitHub 저장소</a>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 캠퍼스에 익숙하지 않은 학생은 강의실이 있는 건물이나 가까운 편의시설을 찾을 때 여러 정보를 따로 확인해야 합니다. 건물 위치와 시설 정보를 한 화면에서 찾아볼 수 있도록 만들었습니다.</p>
+              <p><strong>이용 흐름</strong> 첫 화면에서 건물 이름을 검색하거나 캠퍼스 지도로 이동합니다. 편의시설 메뉴에서는 식당, 카페, 화장실 같은 시설을 찾을 수 있고, 게시판에서는 학교 소식을 확인할 수 있습니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="HUFSMAP">
+            <img src="hufsmap.png" alt="HUFSMAP 실제 첫 화면의 캠퍼스 지도 미리보기, 건물 검색, 게시판, 편의시설 메뉴" width="1220" height="850" loading="lazy">
+            <span>서비스 화면 크게 보기</span>
+          </button>
+        </article>
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>HUFSPASS</h3>
+            <p>한국외대 교환학생 지원 조건을 확인하는 서비스입니다.</p>
+            <ul class="project-tags" aria-label="역할 및 기술 스택">
+              <li>프론트엔드</li>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Vite</li>
+              <li>Tailwind CSS</li>
+              <li>TanStack Query</li>
+              <li>Motion</li>
+            </ul>
+            <a class="project-link" href="https://github.com/14thlikelionTEAM5/likelion2-team5-FE" aria-label="HUFSPASS GitHub 저장소">GitHub 저장소</a>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 교환학생을 준비할 때는 학교마다 다른 학점과 어학 성적 기준을 직접 비교해야 합니다. 자신의 조건으로 지원 가능한 학교를 더 쉽게 찾을 수 있도록 만들었습니다.</p>
+              <p><strong>이용 흐름</strong> 학교 이메일로 가입한 뒤 학점과 어학 성적을 입력합니다. 서비스는 입력한 조건을 협정교의 지원 기준과 비교하고, 사용자는 결과를 바탕으로 지원할 학교를 살펴볼 수 있습니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="HUFSPASS">
+            <img src="https://passhufs.vercel.app/assets/landing-dashboard-D06a_Smh.png" alt="PassHUFS 서비스에서 제공하는 대시보드 이미지. 내 지원 조건, 협정교와 지원 계획 화면" loading="lazy">
+            <span>서비스 화면 크게 보기</span>
+          </button>
+        </article>
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>ROUTINE FIT</h3>
+          <p>일상 루틴을 만들고 관리하는 멋쟁이사자처럼 해커톤 프로젝트입니다.</p>
+          <ul class="project-tags" aria-label="역할 및 기술 스택">
+            <li>프론트엔드</li>
+            <li>React</li>
+            <li>Vite</li>
+            <li>Tailwind CSS</li>
+            <li>React Router</li>
+            <li>Axios</li>
+          </ul>
+            <a class="project-link" href="https://github.com/14th-likelion-Hackathon-4team/FE" aria-label="ROUTINE FIT GitHub 저장소">GitHub 저장소</a>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 일상에서 꾸준히 하고 싶은 활동을 정해도, 매번 기억해서 챙기기는 어렵습니다. 해야 할 일을 루틴으로 정리하고 한곳에서 관리할 수 있도록 만들었습니다.</p>
+              <p><strong>이용 흐름</strong> 가입 후 첫 루틴을 등록하고, 루틴 관리 화면에서 목록과 세부 내용을 확인합니다. 일정이나 활동이 달라지면 기존 루틴을 수정하거나 삭제할 수 있습니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="ROUTINE FIT">
+            <img src="routine-fit.png" alt="ROUTINE FIT 실제 앱 로그인 화면" width="900" height="850" loading="lazy">
+            <span>프로젝트 화면 크게 보기</span>
+          </button>
+        </article>
+        <article class="project-card">
+          <h3>BOOMARKET</h3>
+          <p>프로젝트 설명과 기술 스택 확인 중입니다.</p>
+        </article>
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>NUBI</h3>
+          <p>지원 프로그램 신청, 그룹 관리, 개별 케어 명단을 다루는 용용톤 프론트엔드 프로토타입입니다.</p>
+          <ul class="project-tags" aria-label="역할 및 기술 스택">
+            <li>프론트엔드</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Mock 데이터</li>
+          </ul>
+            <a class="project-link" href="https://github.com/11-Pepero/Nubi-FE" aria-label="NUBI GitHub 저장소">GitHub 저장소</a>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 지원 기관이 프로그램마다 참여 조건을 확인하고 이용자에게 맞는 활동을 찾는 데 드는 수고를 줄이기 위해 만들었습니다.</p>
+              <p><strong>이용 흐름</strong> 기관 담당자가 프로그램 목록과 상세 내용을 살펴본 뒤 그룹이나 개별 케어 명단에서 참여자를 골라 신청을 준비합니다. 현재 프로토타입은 예시 데이터로 이 흐름을 보여줍니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="NUBI">
+            <img src="nubi.png" alt="NUBI 지원 프로그램 서비스 첫 화면" width="1220" height="850" loading="lazy">
+            <span>서비스 화면 크게 보기</span>
+          </button>
+        </article>
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>발전소 데이터 히트맵</h3>
+          <p>발전량과 대기 배출량 등 공개 데이터를 히트맵과 타임라인으로 보여주는 공모전 프로토타입입니다.</p>
+          <ul class="project-tags" aria-label="역할 및 기술 스택">
+            <li>데이터 시각화</li>
+            <li>Python</li>
+            <li>Google Colab</li>
+            <li>공공데이터</li>
+          </ul>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 발전량, 배출량, 기상, 환경민원 정보가 각각 다른 자료에 있어 사업소별 상황과 시간대별 변화를 한눈에 비교하기 어렵습니다. 이를 한 화면에서 살펴볼 수 있도록 만들었습니다.</p>
+              <p><strong>이용 흐름</strong> 대시보드에서 사업소별 위험도 요약을 확인하고, 히트맵과 타임라인에서 사업소와 시간대에 따른 차이를 비교합니다. 시간대별 예측값은 시연용 시나리오입니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="발전소 데이터 히트맵">
+            <img src="power-plant-heatmap.png" alt="기존 노트북의 환경 리스크 대시보드와 시간대별 위험도 히트맵" width="1220" height="850" loading="lazy">
+            <span>프로젝트 화면 크게 보기</span>
+          </button>
+        </article>
+        <article class="project-card project-card--with-preview">
+          <div>
+            <h3>생일 웹 카드</h3>
+          <p>모바일에서 열어볼 수 있는 인터랙티브 생일 카드입니다.</p>
+          <ul class="project-tags" aria-label="역할 및 기술 스택">
+            <li>웹 인터랙션</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+            <details class="project-details">
+              <summary>상세 보기</summary>
+              <p><strong>만든 이유</strong> 생일 축하 메시지를 받는 사람이 직접 화면을 눌러 열어보는 경험을 만들고 싶었습니다.</p>
+              <p><strong>이용 흐름</strong> 방문자가 첫 화면의 본인확인 질문에 답하면 카드의 다음 장면으로 넘어갑니다. 모바일에서도 버튼을 눌러 화면을 진행하며 축하 메시지를 확인할 수 있습니다.</p>
+            </details>
+          </div>
+          <button type="button" class="service-preview" aria-haspopup="dialog" aria-controls="project-screen" data-project="생일 웹 카드">
+            <img src="birthday-card.png" alt="생일 웹 카드 본인 확인 화면" width="1220" height="850" loading="lazy">
+            <span>서비스 화면 크게 보기</span>
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>성재우</span>
+      <a href="https://github.com/zangzorim3?tab=repositories">GitHub 저장소</a>
+    </div>
+  </footer>
+  <dialog class="screen-dialog" id="project-screen" aria-labelledby="project-screen-title">
+    <header>
+      <h2 id="project-screen-title">프로젝트 화면</h2>
+      <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+    </header>
+  </dialog>
+  <script>
+    function playParticleIntro() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const canvas = document.querySelector('#intro-particles');
+      const title = document.querySelector('.intro-final-title');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        canvas.parentElement.remove();
+        return;
+      }
+
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const compact = width < 690;
+      const lines = compact ? ['SUNG JAEWOO', 'PORTFOLIO'] : ['SUNG JAEWOO PORTFOLIO'];
+      let fontSize = Math.min(compact ? width * .11 : width * .068, 108);
+      const sample = document.createElement('canvas');
+      sample.width = width;
+      sample.height = height;
+      const mask = sample.getContext('2d', { willReadFrequently: true });
+      if (!mask || !width || !height) {
+        canvas.parentElement.remove();
+        return;
+      }
+      mask.font = '700 ' + fontSize + 'px system-ui';
+      const longestLine = Math.max(...lines.map((line) => mask.measureText(line).width));
+      fontSize *= Math.min(1, width * .88 / longestLine);
+      mask.font = '700 ' + fontSize + 'px system-ui';
+      title.style.setProperty('--intro-font-size', fontSize + 'px');
+      for (const line of lines) {
+        const row = document.createElement('span');
+        row.textContent = line;
+        title.append(row);
+      }
+      mask.textAlign = 'center';
+      mask.textBaseline = 'middle';
+      mask.fillStyle = '#fff';
+
+      const baseline = height * .5;
+      for (const [index, line] of lines.entries()) {
+        mask.fillText(line, width * .5, baseline + (index - (lines.length - 1) / 2) * fontSize * 1.12);
+      }
+      const pixels = mask.getImageData(0, 0, width, height).data;
+      const spacing = compact ? 3 : 4;
+      const glyphs = '01+·×';
+      const particles = [];
+
+      for (let y = Math.max(0, Math.floor(baseline - fontSize * 1.4)); y < Math.min(height, baseline + fontSize * 1.4); y += spacing) {
+        for (let x = 0; x < width; x += spacing) {
+          if (pixels[(y * width + x) * 4 + 3] < 150) continue;
+          particles.push({
+            x, y,
+            fromX: Math.random() * width,
+            fromY: Math.random() * height,
+            drift: (Math.random() - .5) * 150,
+            delay: Math.random() * 460,
+            glyph: Math.random() < .27 ? glyphs[Math.floor(Math.random() * glyphs.length)] : '',
+            violet: Math.random() < .4
+          });
+        }
+      }
+
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      ctx.scale(scale, scale);
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const start = performance.now();
+
+      function draw(now) {
+        const elapsed = now - start;
+        const reveal = Math.min(1, Math.max(0, (elapsed - 1720) / 380));
+        title.style.opacity = reveal;
+        ctx.clearRect(0, 0, width, height);
+        for (const particle of particles) {
+          const time = Math.max(0, Math.min(1, (elapsed - particle.delay - 190) / 1450));
+          const pull = time * time * (3 - 2 * time);
+          const scatter = 1 - pull;
+          const x = particle.fromX * scatter + particle.x * pull + Math.sin(elapsed / 215 + particle.fromY) * particle.drift * scatter;
+          const y = particle.fromY * scatter + particle.y * pull + (elapsed * .11 - 75) * scatter;
+          ctx.globalAlpha = Math.min(1, elapsed / 190) * (.33 + .67 * pull) * (1 - reveal);
+          ctx.fillStyle = particle.violet ? '#b99aff' : '#abffd2';
+          if (particle.glyph && time < .7) {
+            ctx.fillText(particle.glyph, x, y);
+          } else {
+            const size = 1 + pull * (spacing - 1.45);
+            ctx.fillRect(x, y, size, size);
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        if (reveal < 1) requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    playParticleIntro();
+
+    function initHeroPointer() {
+      const effects = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      const hero = document.querySelector('.hero');
+      const canvas = document.querySelector('.hero-pointer');
+      const context = canvas.getContext('2d');
+      if (!context) return;
+
+      const particles = [];
+      const glyphs = ['0', '1', '·', '+'];
+      let frame = 0;
+      let lastEmission = -Infinity;
+      let width = 0;
+      let height = 0;
+
+      function draw(now) {
+        context.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const point = particles[i];
+          const age = (now - point.born) / 1000;
+          if (age >= point.lifetime) {
+            particles.splice(i, 1);
+            continue;
+          }
+          context.globalAlpha = (1 - age / point.lifetime) * .85;
+          context.fillStyle = point.color;
+          const x = point.x + point.vx * age;
+          const y = point.y + point.vy * age;
+          if (point.glyph) context.fillText(point.glyph, x, y);
+          else context.fillRect(x, y, point.size, point.size);
+        }
+        context.globalAlpha = 1;
+        frame = particles.length ? requestAnimationFrame(draw) : 0;
+      }
+
+      hero.addEventListener('pointermove', (event) => {
+        if (!effects.matches || event.pointerType !== 'mouse') return;
+        const now = performance.now();
+        if (now - lastEmission < 36) return;
+        lastEmission = now;
+        const rect = hero.getBoundingClientRect();
+        if (rect.width !== width || rect.height !== height) {
+          width = rect.width;
+          height = rect.height;
+          const scale = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = Math.ceil(width * scale);
+          canvas.height = Math.ceil(height * scale);
+          context.setTransform(scale, 0, 0, scale, 0, 0);
+          context.font = '11px monospace';
+          particles.length = 0;
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 16 + Math.random() * 65;
+          particles.push({
+            x: event.clientX - rect.left,
+            y: event.clientY - rect.top,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            size: 1.4 + Math.random() * 2,
+            lifetime: .35 + Math.random() * .35,
+            born: now,
+            glyph: i === 0 ? glyphs[Math.floor(Math.random() * glyphs.length)] : '',
+            color: i < 3 ? '#bc9dff' : '#a9f3d0'
+          });
+        }
+        if (!frame) frame = requestAnimationFrame(draw);
+      });
+
+      effects.addEventListener('change', () => {
+        if (effects.matches) return;
+        particles.length = 0;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        context.clearRect(0, 0, width, height);
+      });
+    }
+
+    initHeroPointer();
+
+    function initScrollScatter() {
+      const title = document.querySelector('#name');
+      const hero = document.querySelector('.hero');
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      let frame = 0;
+
+      function update() {
+        frame = 0;
+        if (!motion.matches) {
+          title.style.removeProperty('--scatter');
+          return;
+        }
+        const { top, height } = hero.getBoundingClientRect();
+        const distance = Math.min(290, height * .46);
+        const progress = Math.max(0, Math.min(1, -top / distance));
+        title.style.setProperty('--scatter', progress.toFixed(3));
+      }
+
+      function queueUpdate() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      window.addEventListener('scroll', queueUpdate, { passive: true });
+      window.addEventListener('resize', queueUpdate);
+      motion.addEventListener('change', queueUpdate);
+      update();
+    }
+
+    initScrollScatter();
+
+
+    const screenDialog = document.querySelector('#project-screen');
+    const screenTitle = document.querySelector('#project-screen-title');
+
+    for (const preview of document.querySelectorAll('.service-preview')) {
+      preview.addEventListener('click', () => {
+        const screenshot = preview.querySelector('img').cloneNode();
+        screenshot.removeAttribute('loading');
+        screenDialog.querySelector('img')?.remove();
+        screenTitle.textContent = preview.dataset.project + ' 서비스 화면';
+        screenDialog.append(screenshot);
+        screenDialog.showModal();
+      });
+    }
+  </script>
+  <script src="project-catalog.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
